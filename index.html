@@ -1,0 +1,3310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+STE PRO MAX • Centro de Treinamento
+</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+
+    --bg:#020817;
+
+    --sidebar:#071327;
+
+    --card:#091a3b;
+
+    --border:#183251;
+
+    --text:#ffffff;
+
+    --muted:#94a3b8;
+
+    --blue:#38bdf8;
+
+    --green:#22c55e;
+
+    --yellow:#fbbf24;
+
+    --red:#ef4444;
+
+    --purple:#a855f7;
+
+    --cyan:#06b6d4;
+
+}
+
+body{
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    height:100vh;
+
+    overflow:hidden;
+
+}
+
+#app{
+
+    display:flex;
+
+    height:100vh;
+
+}
+
+/* =======================
+SIDEBAR
+======================= */
+
+.sidebar{
+
+    width:260px;
+
+    background:var(--sidebar);
+
+    border-right:1px solid var(--border);
+
+    padding:20px;
+
+    overflow:auto;
+
+}
+
+.logo{
+
+    font-size:42px;
+
+    font-weight:900;
+
+    color:var(--blue);
+
+}
+
+.sub{
+
+    color:var(--muted);
+
+    font-size:13px;
+
+    margin-bottom:20px;
+
+}
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.menu button{
+
+    border:none;
+
+    background:#0f172a;
+
+    color:white;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    text-align:left;
+
+}
+
+.menu button:hover{
+
+    background:#1e293b;
+
+}
+
+/* =======================
+MAIN
+======================= */
+
+.main{
+
+    flex:1;
+
+    overflow:auto;
+
+    padding:24px;
+
+}
+
+.titulo{
+
+    font-size:34px;
+
+    font-weight:800;
+
+    margin-bottom:6px;
+
+}
+
+.subtitulo{
+
+    color:var(--muted);
+
+    margin-bottom:18px;
+
+}
+
+/* =======================
+CARDS
+======================= */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(220px,1fr)
+    );
+
+    gap:14px;
+
+}
+
+.card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:14px;
+
+    padding:18px;
+
+}
+
+.card h3{
+
+    color:var(--muted);
+
+    font-size:13px;
+
+    margin-bottom:8px;
+
+}
+
+.valor{
+
+    font-size:34px;
+
+    font-weight:800;
+
+}
+
+/* =======================
+FORMULÁRIOS
+======================= */
+
+.form{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+input,
+select,
+textarea{
+
+    background:#0f172a;
+
+    border:1px solid #334155;
+
+    color:white;
+
+    padding:12px;
+
+    border-radius:8px;
+
+}
+
+textarea{
+
+    width:100%;
+
+    min-height:140px;
+
+}
+
+/* =======================
+BOTÕES
+======================= */
+
+.botao{
+
+    background:var(--blue);
+
+    color:white;
+
+    border:none;
+
+    padding:12px 18px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+.botao:hover{
+
+    opacity:.9;
+
+}
+
+.botao.green{
+
+    background:var(--green);
+
+}
+
+.botao.red{
+
+    background:var(--red);
+
+}
+
+.botao.yellow{
+
+    background:var(--yellow);
+
+    color:black;
+
+}
+
+.botao.purple{
+
+    background:var(--purple);
+
+}
+
+.botao.cyan{
+
+    background:var(--cyan);
+
+}
+
+/* =======================
+LISTAS
+======================= */
+
+.lista{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    margin-top:15px;
+
+}
+
+.item{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    padding:14px;
+
+}
+
+.item small{
+
+    display:block;
+
+    margin-top:6px;
+
+    color:var(--muted);
+
+}
+
+/* =======================
+BADGES
+======================= */
+
+.badge{
+
+    display:inline-block;
+
+    padding:4px 10px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    margin:2px;
+
+}
+
+.badge-blue{
+
+    background:#0c4a6e;
+
+}
+
+.badge-green{
+
+    background:#166534;
+
+}
+
+.badge-yellow{
+
+    background:#854d0e;
+
+}
+
+.badge-purple{
+
+    background:#581c87;
+
+}
+
+.badge-red{
+
+    background:#7f1d1d;
+
+}
+
+/* =======================
+MENSAGEM
+======================= */
+
+#msg{
+
+    margin-top:14px;
+
+    color:var(--blue);
+
+    font-size:13px;
+
+}
+
+/* =======================
+RESPONSIVO
+======================= */
+
+@media(max-width:900px){
+
+    #app{
+
+        flex-direction:column;
+
+    }
+
+    .sidebar{
+
+        width:100%;
+
+    }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div id="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            STE
+        </div>
+
+        <div class="sub">
+            Centro de Treinamento Nova Nexus
+        </div>
+
+        <div class="menu">
+
+            <button onclick="dashboard()">
+                🏠 Dashboard
+            </button>
+
+            <button onclick="membros()">
+                👤 Membros
+            </button>
+
+            <button onclick="treino()">
+                💪 Treino
+            </button>
+
+            <button onclick="missoes()">
+                🎯 Missões
+            </button>
+
+            <button onclick="arenas()">
+                ⚔ Arena
+            </button>
+
+            <button onclick="ranking()">
+                🏆 Ranking
+            </button>
+
+            <button onclick="loja()">
+                🛒 Loja
+            </button>
+
+            <button onclick="recordes()">
+                📊 Recordes
+            </button>
+
+            <button onclick="temporada()">
+                🔄 Temporada
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <div id="conteudo">
+
+            <div class="titulo">
+
+                STE PRO MAX
+
+            </div>
+
+            <div class="subtitulo">
+
+                Centro de Treinamento da Nova Nexus
+
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>
+                        👤 MEMBROS
+                    </h3>
+
+                    <div class="valor">
+                        0
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>
+                        ⭐ XP GLOBAL
+                    </h3>
+
+                    <div class="valor">
+                        0
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>
+                        💪 TREINOS
+                    </h3>
+
+                    <div class="valor">
+                        0
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>
+                        ⚔ ARENAS
+                    </h3>
+
+                    <div class="valor">
+                        0
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>
+                        💎 COINS
+                    </h3>
+
+                    <div class="valor">
+                        0
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>
+                        🧬 EVOLUÇÃO
+                    </h3>
+
+                    <div class="valor">
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="msg">
+
+        </div>
+
+    </main>
+
+</div>
+<script>
+
+/* ==========================
+FIREBASE
+========================== */
+
+const DB =
+"https://nova-nexus-smn-default-rtdb.firebaseio.com";
+
+const STE_URL =
+DB + "/ste.json";
+
+const SMN_MSGS =
+DB + "/smn/canais/sistema/msgs.json";
+
+/* ==========================
+BANCO
+========================== */
+
+let banco = {
+
+    membros:{},
+
+    historico:{},
+
+    arenas:{},
+
+    temporada:"Temporada 1",
+
+    tema_global:"padrao"
+
+};
+
+/* ==========================
+PATENTES
+========================== */
+
+const PATENTES = [
+
+    [0,"Recruta"],
+
+    [100,"Cadete"],
+
+    [300,"Soldado"],
+
+    [600,"Combatente"],
+
+    [1000,"Veterano"],
+
+    [2000,"Elite"],
+
+    [4000,"Lenda Nexus"]
+
+];
+
+/* ==========================
+REPETIÇÕES
+========================== */
+
+const REPS =
+
+[10,15,20,25,30,35,40,45,50];
+
+const PESOS =
+
+[2,3,4,5];
+
+/* ==========================
+MENSAGEM
+========================== */
+
+function msg(t){
+
+    document
+    .getElementById(
+        "msg"
+    ).textContent =
+
+    t || "";
+
+}
+
+/* ==========================
+PATENTE
+========================== */
+
+function patente(xp){
+
+    let atual =
+
+    "Recruta";
+
+    PATENTES.forEach(p=>{
+
+        if(
+            xp >= p[0]
+        ){
+
+            atual = p[1];
+
+        }
+
+    });
+
+    return atual;
+
+}
+
+/* ==========================
+DATA
+========================== */
+
+function agora(){
+
+    return new Date()
+    .toLocaleString(
+        "pt-BR"
+    );
+
+}
+
+/* ==========================
+NOVO MEMBRO
+========================== */
+
+function novoMembro(
+
+    nome,
+    idade,
+    saude
+
+){
+
+    return {
+
+        nome,
+
+        idade,
+
+        saude,
+
+        xp:0,
+
+        coins:0,
+
+        classe:"Recruta",
+
+        treinos:0,
+
+        dias_treino:0,
+
+        peso:2,
+
+        repeticoes:10,
+
+        evolucao:0,
+
+        sequencia:0,
+
+        inventario:[],
+
+        conquistas:[],
+
+        criado:agora()
+
+    };
+
+}
+
+/* ==========================
+SMN
+========================== */
+
+async function enviarSMN(texto){
+
+    try{
+
+        await fetch(
+
+            SMN_MSGS,
+
+            {
+
+                method:"POST",
+
+                headers:{
+
+                    "Content-Type":
+                    "application/json"
+
+                },
+
+                body:
+                JSON.stringify({
+
+                    uid:"sistema",
+
+                    nome:"STE",
+
+                    cargo:"Treinamento",
+
+                    texto:texto,
+
+                    createdAt:
+                    Date.now(),
+
+                    reacoes:{}
+
+                })
+
+            }
+
+        );
+
+    }catch(err){
+
+        console.error(err);
+
+    }
+
+}
+
+/* ==========================
+SALVAR
+========================== */
+
+async function salvar(){
+
+    try{
+
+        await fetch(
+
+            STE_URL,
+
+            {
+
+                method:"PUT",
+
+                headers:{
+
+                    "Content-Type":
+                    "application/json"
+
+                },
+
+                body:
+                JSON.stringify(
+                    banco
+                )
+
+            }
+
+        );
+
+        msg(
+            "Salvo."
+        );
+
+    }catch(err){
+
+        console.error(err);
+
+    }
+
+}
+
+/* ==========================
+CARREGAR
+========================== */
+
+async function carregar(){
+
+    try{
+
+        const r =
+
+        await fetch(
+
+            STE_URL +
+
+            "?t="+Date.now()
+
+        );
+
+        const dados =
+
+        await r.json();
+
+        if(dados){
+
+            banco = dados;
+
+        }
+
+    }catch(err){
+
+        console.error(
+
+            err
+
+        );
+
+    }
+
+}
+
+/* ==========================
+DASHBOARD
+========================== */
+
+function dashboard(){
+
+    const membros =
+
+    Object.values(
+        banco.membros || {}
+    );
+
+    const xp =
+
+    membros.reduce(
+
+        (a,m)=>
+
+        a +
+
+        (m.xp||0),
+
+        0
+
+    );
+
+    const treinos =
+
+    membros.reduce(
+
+        (a,m)=>
+
+        a +
+
+        (m.treinos||0),
+
+        0
+
+    );
+
+    const coins =
+
+    membros.reduce(
+
+        (a,m)=>
+
+        a +
+
+        (m.coins||0),
+
+        0
+
+    );
+
+    document
+    .getElementById(
+        "conteudo"
+    )
+    .innerHTML = `
+
+    <div class="titulo">
+
+        STE PRO MAX
+
+    </div>
+
+    <div class="subtitulo">
+
+        Centro de Treinamento
+        Nova Nexus
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>
+            👤 MEMBROS
+            </h3>
+
+            <div class="valor">
+            ${membros.length}
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+            ⭐ XP GLOBAL
+            </h3>
+
+            <div class="valor">
+            ${xp}
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+            💪 TREINOS
+            </h3>
+
+            <div class="valor">
+            ${treinos}
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+            ⚔ ARENAS
+            </h3>
+
+            <div class="valor">
+            ${Object.keys(
+                banco.arenas||{}
+            ).length}
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+            💎 COINS
+            </h3>
+
+            <div class="valor">
+            ${coins}
+            </div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+/* ==========================
+START
+========================== */
+
+(async()=>{
+
+    await carregar();
+
+    dashboard();
+
+})();
+/* ==========================
+CONDIÇÕES DE SAÚDE
+========================== */
+
+const SAUDE = [
+
+    "Nenhuma",
+
+    "Asma",
+
+    "Bronquite",
+
+    "Rinite / Sinusite",
+
+    "Anemia",
+
+    "Diabetes",
+
+    "Pressão alta",
+
+    "Pressão baixa",
+
+    "Sobrepeso",
+
+    "Obesidade",
+
+    "Dor no joelho",
+
+    "Dor na coluna",
+
+    "Dor no ombro",
+
+    "Dor no punho",
+
+    "Enxaqueca frequente",
+
+    "Ansiedade / Pânico",
+
+    "Epilepsia",
+
+    "Problema cardíaco",
+
+    "Asma + sedentarismo",
+
+    "Recuperação de gripe"
+
+];
+
+/* ==========================
+MEMBROS
+========================== */
+
+function membros(){
+
+    let lista = "";
+
+    Object.values(
+
+        banco.membros || {}
+
+    ).forEach(m=>{
+
+        lista += `
+
+        <div class="item">
+
+            <b>
+
+                ${m.nome}
+
+            </b>
+
+            <br>
+
+            Idade:
+            ${m.idade}
+
+            <br>
+
+            Saúde:
+            ${m.saude}
+
+            <br>
+
+            Classe:
+            ${m.classe}
+
+            <br>
+
+            XP:
+            ${m.xp}
+
+            <br>
+
+            Coins:
+            ${m.coins}
+
+            <br><br>
+
+            <button
+            class="botao purple"
+            onclick="fichaMembro('${m.nome}')">
+
+                Ver Ficha
+
+            </button>
+
+            <button
+            class="botao red"
+            onclick="removerMembro('${m.nome}')">
+
+                Remover
+
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+    const opcoesSaude =
+
+    SAUDE.map(s=>
+
+        `<option>${s}</option>`
+
+    ).join("");
+
+    document
+    .getElementById(
+        "conteudo"
+    )
+    .innerHTML = `
+
+    <div class="titulo">
+
+        Membros
+
+    </div>
+
+    <div class="subtitulo">
+
+        Cadastro de atletas
+
+    </div>
+
+    <div class="form">
+
+        <input
+        id="nomeMembro"
+        placeholder="Nome">
+
+        <input
+        id="idadeMembro"
+        type="number"
+        placeholder="Idade">
+
+        <input
+        id="aniversarioMembro"
+        placeholder="DD/MM/AAAA">
+
+        <select
+        id="saudeMembro">
+
+            ${opcoesSaude}
+
+        </select>
+
+        <button
+        class="botao"
+        onclick="cadastrarMembro()">
+
+            Cadastrar
+
+        </button>
+
+    </div>
+
+    <div class="lista">
+
+        ${lista ||
+
+        '<div class="item">Nenhum membro.</div>'}
+
+    </div>
+
+    `;
+
+}
+
+/* ==========================
+CADASTRAR
+========================== */
+
+async function cadastrarMembro(){
+
+    const nome =
+
+    document
+    .getElementById(
+        "nomeMembro"
+    )
+    .value
+    .trim();
+
+    const idade =
+
+    Number(
+
+        document
+        .getElementById(
+            "idadeMembro"
+        )
+        .value
+
+    );
+
+    const aniversario =
+
+    document
+    .getElementById(
+        "aniversarioMembro"
+    )
+    .value
+    .trim();
+
+    const saude =
+
+    document
+    .getElementById(
+        "saudeMembro"
+    )
+    .value;
+
+    if(!nome){
+
+        alert(
+            "Digite um nome."
+        );
+
+        return;
+
+    }
+
+    if(!idade){
+
+        alert(
+            "Idade inválida."
+        );
+
+        return;
+
+    }
+
+    if(
+        banco.membros[nome]
+    ){
+
+        alert(
+            "Já existe."
+        );
+
+        return;
+
+    }
+
+    banco.membros[nome] = {
+
+        ...novoMembro(
+            nome,
+            idade,
+            saude
+        ),
+
+        aniversario
+
+    };
+
+    await salvar();
+
+    await enviarSMN(
+
+        `💪 Novo membro cadastrado no STE: ${nome}`
+
+    );
+
+    membros();
+
+}
+
+/* ==========================
+REMOVER
+========================== */
+
+async function removerMembro(nome){
+
+    if(
+
+        !confirm(
+            `Remover ${nome}?`
+        )
+
+    ) return;
+
+    delete banco
+    .membros[nome];
+
+    await salvar();
+
+    membros();
+
+}
+
+/* ==========================
+FICHA
+========================== */
+
+function fichaMembro(nome){
+
+    const m =
+
+    banco.membros[nome];
+
+    if(!m) return;
+
+    document
+    .getElementById(
+        "conteudo"
+    )
+    .innerHTML = `
+
+    <div class="titulo">
+
+        ${m.nome}
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+            Informações
+        </h3>
+
+        Idade:
+        ${m.idade}
+
+        <br>
+
+        Saúde:
+        ${m.saude}
+
+        <br>
+
+        Classe:
+        ${m.classe}
+
+        <br>
+
+        XP:
+        ${m.xp}
+
+        <br>
+
+        Coins:
+        ${m.coins}
+
+        <br>
+
+        Treinos:
+        ${m.treinos}
+
+        <br>
+
+        Evolução:
+        ${m.evolucao}
+
+        <br>
+
+        Peso:
+        ${m.peso}kg
+
+        <br>
+
+        Repetições:
+        ${m.repeticoes}
+
+        <br>
+
+        Sequência:
+        ${m.sequencia}
+
+        <br>
+
+        Criado:
+        ${m.criado}
+
+    </div>
+
+    <br>
+
+    <button
+    class="botao"
+    onclick="membros()">
+
+        Voltar
+
+    </button>
+
+    `;
+
+}
+
+/* ==========================
+GLOBAL
+========================== */
+
+window.membros =
+membros;
+
+window.cadastrarMembro =
+cadastrarMembro;
+
+window.removerMembro =
+removerMembro;
+
+window.fichaMembro =
+fichaMembro;
+/* ==========================
+TREINO
+========================== */
+
+function treino(){
+
+    const opcoes =
+
+    Object.keys(
+        banco.membros || {}
+    )
+    .map(
+        nome =>
+        `<option>${nome}</option>`
+    )
+    .join("");
+
+    document
+    .getElementById(
+        "conteudo"
+    )
+    .innerHTML = `
+
+    <div class="titulo">
+
+        Treino
+
+    </div>
+
+    <div class="subtitulo">
+
+        Sistema de progressão STE
+
+    </div>
+
+    <div class="form">
+
+        <select id="treinoMembro">
+
+            ${opcoes}
+
+        </select>
+
+        <select id="pesoTreino">
+
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+
+        </select>
+
+        <select id="repTreino">
+
+            <option>10</option>
+            <option>15</option>
+            <option>20</option>
+            <option>25</option>
+            <option>30</option>
+            <option>35</option>
+            <option>40</option>
+            <option>45</option>
+            <option>50</option>
+
+        </select>
+
+        <button
+        class="botao purple"
+        onclick="gerarTreino()">
+
+            Gerar
+
+        </button>
+
+        <button
+        class="botao green"
+        onclick="concluirTreino()">
+
+            Concluir
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <div id="treinoArea">
+
+    </div>
+
+    `;
+
+}
+
+/* ==========================
+GERAR TREINO
+========================== */
+
+function gerarTreino(){
+
+    const nome =
+
+    document
+    .getElementById(
+        "treinoMembro"
+    )
+    .value;
+
+    const membro =
+
+    banco.membros[nome];
+
+    if(!membro) return;
+
+    document
+    .getElementById(
+        "treinoArea"
+    )
+    .innerHTML = `
+
+    <div class="card">
+
+        <h3>
+        💪 Treino Adaptado
+        </h3>
+
+        Nome:
+        ${membro.nome}
+
+        <br>
+
+        Saúde:
+        ${membro.saude}
+
+        <br>
+
+        Peso:
+        ${membro.peso}kg
+
+        <br>
+
+        Repetições:
+        ${membro.repeticoes}
+
+        <br><br>
+
+        ✅ Rosca
+
+        <br>
+
+        ✅ Flexão
+
+        <br>
+
+        ✅ Abdominal
+
+        <br>
+
+        ✅ Agachamento
+
+        <br>
+
+        ✅ Panturrilha
+
+        <br>
+
+        ✅ Cardio
+
+    </div>
+
+    `;
+
+}
+
+/* ==========================
+EVOLUÇÃO
+========================== */
+
+function evoluir(m){
+
+    let evoluiu = false;
+
+    if(
+
+        m.repeticoes < 50
+
+    ){
+
+        const atual =
+
+        REPS.indexOf(
+            m.repeticoes
+        );
+
+        if(atual < REPS.length-1){
+
+            m.repeticoes =
+            REPS[atual+1];
+
+            evoluiu = true;
+
+        }
+
+    }else{
+
+        const atualPeso =
+
+        PESOS.indexOf(
+            m.peso
+        );
+
+        if(
+            atualPeso <
+            PESOS.length-1
+        ){
+
+            m.peso =
+            PESOS[
+                atualPeso+1
+            ];
+
+            m.repeticoes = 10;
+
+            evoluiu = true;
+
+        }
+
+    }
+
+    if(evoluiu){
+
+        m.evolucao =
+        (
+            m.evolucao || 0
+        ) + 1;
+
+    }
+
+    return evoluiu;
+
+}
+
+/* ==========================
+CONCLUIR TREINO
+========================== */
+
+async function concluirTreino(){
+
+    const nome =
+
+    document
+    .getElementById(
+        "treinoMembro"
+    )
+    .value;
+
+    const membro =
+
+    banco.membros[nome];
+
+    if(!membro){
+
+        alert(
+            "Membro inválido."
+        );
+
+        return;
+
+    }
+
+    const patenteAntes =
+
+    membro.classe;
+
+    membro.xp += 20;
+
+    membro.coins += 10;
+
+    membro.treinos += 1;
+
+    membro.dias_treino += 1;
+
+    membro.sequencia += 1;
+
+    membro.classe =
+
+    patente(
+        membro.xp
+    );
+
+    let evoluiu = false;
+
+    if(
+
+        membro.dias_treino % 20 === 0
+
+    ){
+
+        evoluiu =
+        evoluir(
+            membro
+        );
+
+    }
+
+    await salvar();
+
+    if(
+        evoluiu
+    ){
+
+        await enviarSMN(
+
+`🧬 ${nome} evoluiu para ${membro.peso}kg x ${membro.repeticoes}`
+
+        );
+
+    }
+
+    if(
+
+        patenteAntes !==
+        membro.classe
+
+    ){
+
+        await enviarSMN(
+
+`👑 ${nome} alcançou a patente ${membro.classe}`
+
+        );
+
+    }
+
+    document
+    .getElementById(
+        "treinoArea"
+    )
+    .innerHTML = `
+
+    <div class="card">
+
+        <h3>
+            ✅ Treino concluído
+        </h3>
+
+        +20 XP
+
+        <br>
+
+        +10 Coins
+
+        <br>
+
+        XP:
+        ${membro.xp}
+
+        <br>
+
+        Coins:
+        ${membro.coins}
+
+        <br>
+
+        Classe:
+        ${membro.classe}
+
+        <br>
+
+        Treinos:
+        ${membro.treinos}
+
+        <br>
+
+        Evolução:
+        ${membro.evolucao}
+
+    </div>
+
+    `;
+
+    dashboard();
+
+}
+
+/* ==========================
+GLOBAL
+========================== */
+
+window.treino =
+treino;
+
+window.gerarTreino =
+gerarTreino;
+
+window.concluirTreino =
+concluirTreino;
+/* ==========================
+MISSÕES
+========================== */
+
+function missaoDoDia(){
+
+    const lista = [
+
+        "Faça 1 treino completo",
+
+        "Treine com pelo menos 20 repetições",
+
+        "Participe de uma Arena",
+
+        "Ganhe 20 XP hoje",
+
+        "Complete um treino sem interrupções",
+
+        "Pratique técnica de combate",
+
+        "Realize exercícios de resistência"
+
+    ];
+
+    const hoje =
+
+    new Date()
+    .getDate();
+
+    return lista[
+        hoje % lista.length
+    ];
+
+}
+
+/* ==========================
+MISSÕES
+========================== */
+
+function missoes(){
+
+    const opcoes =
+
+    Object.keys(
+        banco.membros || {}
+    )
+    .map(nome=>
+
+        `<option>${nome}</option>`
+
+    )
+    .join("");
+
+    document
+    .getElementById(
+        "conteudo"
+    )
+    .innerHTML = `
+
+    <div class="titulo">
+
+        Missões
+
+    </div>
+
+    <div class="subtitulo">
+
+        Recompensas diárias
+
+    </div>
+
+    <div class="form">
+
+        <select id="missaoMembro">
+
+            ${opcoes}
+
+        </select>
+
+        <button
+        class="botao cyan"
+        onclick="verMissao()">
+
+            Ver Missão
+
+        </button>
+
+        <button
+        class="botao green"
+        onclick="concluirMissao()">
+
+            Concluir
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <div id="missaoArea">
+
+    </div>
+
+    `;
+
+}
+
+/* ==========================
+VER MISSÃO
+========================== */
+
+function verMissao(){
+
+    const nome =
+
+    document
+    .getElementById(
+        "missaoMembro"
+    )
+    .value;
+
+    const membro =
+
+    banco.membros[nome];
+
+    if(!membro) return;
+
+    if(
+
+        !membro.missao_diaria ||
+
+        membro.missao_diaria.data !==
+
+        new Date()
+        .toDateString()
+
+    ){
+
+        membro.missao_diaria = {
+
+            data:
+            new Date()
+            .toDateString(),
+
+            descricao:
+            missaoDoDia(),
+
+            feita:false
+
+        };
+
+    }
+
+    document
+    .getElementById(
+        "missaoArea"
+    )
+    .innerHTML = `
+
+    <div class="card">
+
+        <h3>
+
+            🎯 Missão do Dia
+
+        </h3>
+
+        ${membro.missao_diaria.descricao}
+
+        <br><br>
+
+        Status:
+
+        <b>
+
+        ${
+            membro.missao_diaria.feita
+            ? "✅ Concluída"
+            : "⏳ Pendente"
+        }
+
+        </b>
+
+        <br><br>
+
+        Recompensa:
+
+        +15 XP
+
+        <br>
+
+        +15 Coins
+
+    </div>
+
+    `;
+
+}
+
+/* ==========================
+CONCLUIR MISSÃO
+========================== */
+
+async function concluirMissao(){
+
+    const nome =
+
+    document
+    .getElementById(
+        "missaoMembro"
+    )
+    .value;
+
+    const membro =
+
+    banco.membros[nome];
+
+    if(!membro){
+
+        alert(
+            "Membro inválido."
+        );
+
+        return;
+
+    }
+
+    if(
+
+        !membro.missao_diaria ||
+
+        membro.missao_diaria.data !==
+
+        new Date()
+        .toDateString()
+
+    ){
+
+        membro.missao_diaria = {
+
+            data:
+            new Date()
+            .toDateString(),
+
+            descricao:
+            missaoDoDia(),
+
+            feita:false
+
+        };
+
+    }
+
+    if(
+
+        membro.missao_diaria.feita
+
+    ){
+
+        alert(
+            "Já concluída."
+        );
+
+        return;
+
+    }
+
+    membro.missao_diaria.feita = true;
+
+    membro.xp += 15;
+
+    membro.coins += 15;
+
+    membro.missoes_feitas =
+    (
+        membro.missoes_feitas || 0
+    ) + 1;
+
+    membro.classe =
+    patente(
+        membro.xp
+    );
+
+    await salvar();
+
+    if(
+
+        membro.missoes_feitas % 10 === 0
+
+    ){
+
+        await enviarSMN(
+
+`🎯 ${nome} concluiu ${membro.missoes_feitas} missões no STE`
+
+        );
+
+    }
+
+    document
+    .getElementById(
+        "missaoArea"
+    )
+    .innerHTML = `
+
+    <div class="card">
+
+        <h3>
+            ✅ Missão concluída
+        </h3>
+
+        +15 XP
+
+        <br>
+
+        +15 Coins
+
+        <br><br>
+
+        XP:
+        ${membro.xp}
+
+        <br>
+
+        Coins:
+        ${membro.coins}
+
+        <br>
+
+        Missões:
+        ${membro.missoes_feitas}
+
+    </div>
+
+    `;
+
+    dashboard();
+
+}
+
+/* ==========================
+GLOBAL
+========================== */
+
+window.missoes =
+missoes;
+
+window.verMissao =
+verMissao;
+
+window.concluirMissao =
+concluirMissao;
+/* ==========================
+ARENAS
+========================== */
+
+function arenas(){
+
+    document
+    .getElementById(
+        "conteudo"
+    )
+    .innerHTML = `
+
+    <div class="titulo">
+
+        Arena
+
+    </div>
+
+    <div class="subtitulo">
+
+        Competições STE
+
+    </div>
+
+    <div class="form">
+
+        <input
+        id="arenaNome"
+        placeholder="Nome da Arena">
+
+        <select id="arenaTipo">
+
+            <option>
+                Flexão
+            </option>
+
+            <option>
+                Agachamento
+            </option>
+
+            <option>
+                Prancha
+            </option>
+
+            <option>
+                Peso
+            </option>
+
+        </select>
+
+        <input
+        id="arenaMeta"
+        placeholder="Meta">
+
+        <button
+        class="botao red"
+        onclick="criarArena()">
+
+            Criar
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <div class="form">
+
+        <input
+        id="arenaEntrar"
+        placeholder="Arena">
+
+        <select id="arenaMembro">
+
+            ${
+                Object.keys(
+                    banco.membros || {}
+                )
+
+                .map(n=>`
+
+                <option>
+
+                    ${n}
+
+                </option>
+
+                `)
+
+                .join("")
+            }
+
+        </select>
+
+        <button
+        class="botao"
+        onclick="entrarArena()">
+
+            Entrar
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <button
+    class="botao cyan"
+    onclick="verArenas()">
+
+        Atualizar
+
+    </button>
+
+    <br><br>
+
+    <div id="arenaArea">
+
+    </div>
+
+    `;
+
+}
+
+/* ==========================
+CRIAR
+========================== */
+
+async function criarArena(){
+
+    const nome =
+
+    document
+    .getElementById(
+        "arenaNome"
+    )
+    .value
+    .trim();
+
+    const tipo =
+
+    document
+    .getElementById(
+        "arenaTipo"
+    )
+    .value;
+
+    const meta =
+
+    document
+    .getElementById(
+        "arenaMeta"
+    )
+    .value;
+
+    if(!nome){
+
+        alert(
+            "Digite um nome."
+        );
+
+        return;
+
+    }
+
+    if(
+
+        banco.arenas[nome]
+
+    ){
+
+        alert(
+            "Arena já existe."
+        );
+
+        return;
+
+    }
+
+    banco.arenas[nome] = {
+
+        nome,
+
+        tipo,
+
+        meta,
+
+        participantes:[],
+
+        aberta:true,
+
+        criada:agora(),
+
+        vencedor:null
+
+    };
+
+    await salvar();
+
+    await enviarSMN(
+
+        `⚔ Nova arena criada: ${nome}`
+
+    );
+
+    verArenas();
+
+}
+
+/* ==========================
+ENTRAR
+========================== */
+
+async function entrarArena(){
+
+    const arena =
+
+    document
+    .getElementById(
+        "arenaEntrar"
+    )
+    .value
+    .trim();
+
+    const membro =
+
+    document
+    .getElementById(
+        "arenaMembro"
+    )
+    .value;
+
+    if(
+
+        !banco.arenas[arena]
+
+    ){
+
+        alert(
+            "Arena não existe."
+        );
+
+        return;
+
+    }
+
+    const ar =
+
+    banco.arenas[arena];
+
+    if(
+
+        !ar.participantes.includes(
+            membro
+        )
+
+    ){
+
+        ar.participantes.push(
+            membro
+        );
+
+    }
+
+    await salvar();
+
+    verArenas();
+
+}
+
+/* ==========================
+VER
+========================== */
+
+function verArenas(){
+
+    let html = "";
+
+    Object.values(
+
+        banco.arenas || {}
+
+    ).forEach(ar=>{
+
+        html += `
+
+        <div class="item">
+
+            <b>
+
+                ⚔ ${ar.nome}
+
+            </b>
+
+            <br>
+
+            Tipo:
+            ${ar.tipo}
+
+            <br>
+
+            Meta:
+            ${ar.meta}
+
+            <br>
+
+            Status:
+            ${ar.aberta
+                ? "ABERTA"
+                : "FINALIZADA"}
+
+            <br>
+
+            Participantes:
+
+            ${
+                ar.participantes
+                .join(", ")
+                || "Nenhum"
+            }
+
+            <br><br>
+
+            ${
+                ar.aberta
+                ?
+
+                `<button
+                 class="botao yellow"
+                 onclick="finalizarArena('${ar.nome}')">
+
+                 Finalizar
+
+                 </button>`
+
+                 :
+
+                 `🏆 ${ar.vencedor}`
+
+            }
+
+        </div>
+
+        `;
+
+    });
+
+    document
+    .getElementById(
+        "arenaArea"
+    )
+    .innerHTML =
+
+    html ||
+
+    "<div class='item'>Nenhuma arena.</div>";
+
+}
+
+/* ==========================
+FINALIZAR
+========================== */
+
+async function finalizarArena(nome){
+
+    const arena =
+
+    banco.arenas[nome];
+
+    if(!arena) return;
+
+    const vencedor = prompt(
+
+        "Digite o vencedor:"
+
+    );
+
+    if(
+
+        !vencedor ||
+
+        !arena.participantes.includes(
+            vencedor
+        )
+
+    ){
+
+        alert(
+            "Participante inválido."
+        );
+
+        return;
+
+    }
+
+    arena.aberta = false;
+
+    arena.vencedor = vencedor;
+
+    const membro =
+
+    banco.membros[vencedor];
+
+    if(membro){
+
+        membro.xp += 50;
+
+        membro.coins += 30;
+
+        membro.classe =
+
+        patente(
+            membro.xp
+        );
+
+    }
+
+    await salvar();
+
+    await enviarSMN(
+
+`🏆 Arena ${arena.nome} finalizada. Vencedor: ${vencedor}`
+
+    );
+
+    verArenas();
+
+    dashboard();
+
+}
+
+/* ==========================
+GLOBAL
+========================== */
+
+window.arenas =
+arenas;
+
+window.criarArena =
+criarArena;
+
+window.entrarArena =
+entrarArena;
+
+window.verArenas =
+verArenas;
+
+window.finalizarArena =
+finalizarArena;
+/* ==========================
+RANKING
+========================== */
+
+function ranking(){
+
+    const lista =
+
+    Object.values(
+        banco.membros || {}
+    )
+
+    .sort(
+        (
+            a,
+            b
+        ) =>
+
+        (b.xp || 0)
+
+        -
+
+        (a.xp || 0)
+    );
+
+    let html = "";
+
+    lista.forEach(
+
+        (
+            m,
+            i
+        ) => {
+
+        let medalha = "";
+
+        if(i === 0)
+            medalha = "🥇";
+
+        else if(i === 1)
+            medalha = "🥈";
+
+        else if(i === 2)
+            medalha = "🥉";
+
+        html += `
+
+        <div class="item">
+
+            <b>
+
+            ${medalha}
+
+            #${i+1}
+
+            ${m.nome}
+
+            </b>
+
+            <br>
+
+            👑 Classe:
+            ${m.classe}
+
+            <br>
+
+            ⭐ XP:
+            ${m.xp || 0}
+
+            <br>
+
+            💎 Coins:
+            ${m.coins || 0}
+
+            <br>
+
+            🧬 Evolução:
+            ${m.evolucao || 0}
+
+            <br>
+
+            💪 Treinos:
+            ${m.treinos || 0}
+
+            <br>
+
+            ❤️ Saúde:
+            ${m.saude || "Nenhuma"}
+
+        </div>
+
+        `;
+
+    });
+
+    document
+    .getElementById(
+        "conteudo"
+    )
+    .innerHTML = `
+
+    <div class="titulo">
+
+        Hall da Fama
+
+    </div>
+
+    <div class="subtitulo">
+
+        Ranking oficial da Nova Nexus
+
+    </div>
+
+    <div class="lista">
+
+        ${html ||
+
+        `<div class="item">
+
+            Nenhum membro.
+
+        </div>`}
+
+    </div>
+
+    `;
+
+}
+
+/* ==========================
+TOP 3
+========================== */
+
+function top3(){
+
+    return Object.values(
+
+        banco.membros || {}
+
+    )
+
+    .sort(
+        (
+            a,
+            b
+        ) =>
+
+        (b.xp||0)
+
+        -
+
+        (a.xp||0)
+    )
+
+    .slice(0,3);
+
+}
+
+/* ==========================
+PÓDIO
+========================== */
+
+function gerarPodioTexto(){
+
+    const top =
+    top3();
+
+    return `
+
+🥇 ${
+top[0]?.nome || "-"
+}
+
+🥈 ${
+top[1]?.nome || "-"
+}
+
+🥉 ${
+top[2]?.nome || "-"
+}
+
+`;
+
+}
+
+/* ==========================
+GLOBAL
+========================== */
+
+window.ranking =
+ranking;
+/* ==========================
+LOJA
+========================== */
+
+const LOJA = {
+
+    "Tema Azul":50,
+
+    "Tema Dourado":120,
+
+    "Tema Verde":90,
+
+    "Tema Roxo":100,
+
+    "Título Elite":200,
+
+    "Título Lenda":400,
+
+    "Badge Arena":80,
+
+    "Faixa de Honra":150,
+
+    "Selo Alvorecer":250
+
+};
+
+/* ==========================
+TEMAS
+========================== */
+
+const TEMAS = {
+
+    "padrao":{
+
+        bg:"#020817",
+        card:"#091a3b",
+        sidebar:"#071327"
+
+    },
+
+    "Tema Azul":{
+
+        bg:"#021b37",
+        card:"#0f2749",
+        sidebar:"#071c39"
+
+    },
+
+    "Tema Dourado":{
+
+        bg:"#201600",
+        card:"#352200",
+        sidebar:"#2a1b00"
+
+    },
+
+    "Tema Verde":{
+
+        bg:"#02180b",
+        card:"#0d2818",
+        sidebar:"#081f12"
+
+    },
+
+    "Tema Roxo":{
+
+        bg:"#140522",
+        card:"#26103d",
+        sidebar:"#19092e"
+
+    }
+
+};
+
+/* ==========================
+APLICAR TEMA
+========================== */
+
+function aplicarTema(nome){
+
+    const tema =
+
+    TEMAS[nome];
+
+    if(!tema) return;
+
+    document
+    .documentElement
+    .style
+    .setProperty(
+        "--bg",
+        tema.bg
+    );
+
+    document
+    .documentElement
+    .style
+    .setProperty(
+        "--card",
+        tema.card
+    );
+
+    document
+    .documentElement
+    .style
+    .setProperty(
+        "--sidebar",
+        tema.sidebar
+    );
+
+}
+
+/* ==========================
+LOJA
+========================== */
+
+function loja(){
+
+    let itens = "";
+
+    Object
+    .entries(
+        LOJA
+    )
+    .forEach(
+        ([nome,preco])=>{
+
+        itens += `
+
+        <div class="item">
+
+            <b>
+
+                ${nome}
+
+            </b>
+
+            <br>
+
+            💎 ${preco}
+
+            coins
+
+            <br><br>
+
+            <button
+            class="botao yellow"
+            onclick="comprarItem('${nome}')">
+
+                Comprar
+
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+    document
+    .getElementById(
+        "conteudo"
+    )
+    .innerHTML = `
+
+    <div class="titulo">
+
+        Loja Nexus
+
+    </div>
+
+    <div class="subtitulo">
+
+        Itens, títulos e temas
+
+    </div>
+
+    <div class="lista">
+
+        ${itens}
+
+    </div>
+
+    `;
+
+}
+
+/* ==========================
+COMPRAR
+========================== */
+
+async function comprarItem(item){
+
+    const nome = prompt(
+
+        "Membro comprador:"
+
+    );
+
+    if(
+
+        !banco.membros[nome]
+
+    ){
+
+        alert(
+            "Membro inválido."
+        );
+
+        return;
+
+    }
+
+    const membro =
+
+    banco.membros[nome];
+
+    const preco =
+
+    LOJA[item];
+
+    if(
+
+        membro.coins < preco
+
+    ){
+
+        alert(
+            "Coins insuficientes."
+        );
+
+        return;
+
+    }
+
+    membro.coins -= preco;
+
+    if(
+
+        !membro.inventario
+
+    ){
+
+        membro.inventario = [];
+
+    }
+
+    if(
+
+        membro.inventario.includes(
+            item
+        )
+
+    ){
+
+        alert(
+            "Já possui."
+        );
+
+        return;
+
+    }
+
+    membro.inventario.push(
+        item
+    );
+
+    if(
+
+        item.includes(
+            "Título"
+        )
+
+    ){
+
+        membro.titulo =
+
+        item.replace(
+            "Título ",
+            ""
+        );
+
+    }
+
+    await salvar();
+
+    document
+    .getElementById(
+        "msg"
+    )
+    .textContent =
+
+    `${nome} comprou ${item}`;
+
+}
+
+/* ==========================
+INVENTÁRIO
+========================== */
+
+function inventario(nome){
+
+    const membro =
+
+    banco.membros[nome];
+
+    if(!membro)
+    return;
+
+    let html = "";
+
+    (
+        membro.inventario ||
+        []
+    )
+
+    .forEach(item=>{
+
+        html += `
+
+        <div class="item">
+
+            ${item}
+
+            <br><br>
+
+            ${
+                item.startsWith(
+                    "Tema"
+                )
+
+                ?
+
+                `<button
+                 class="botao purple"
+                 onclick="equiparTema('${nome}','${item}')">
+
+                 Equipar
+
+                 </button>`
+
+                 :
+
+                 ""
+
+            }
+
+        </div>
+
+        `;
+
+    });
+
+    document
+    .getElementById(
+        "conteudo"
+    )
+    .innerHTML = `
+
+    <div class="titulo">
+
+        Inventário
+
+    </div>
+
+    <div class="lista">
+
+        ${html ||
+
+        "<div class='item'>Vazio</div>"}
+
+    </div>
+
+    `;
+
+}
+
+/* ==========================
+EQUIPAR
+========================== */
+
+async function equiparTema(
+
+    nome,
+
+    tema
+
+){
+
+    const membro =
+
+    banco.membros[nome];
+
+    membro.tema = tema;
+
+    aplicarTema(
+        tema
+    );
+
+    await salvar();
+
+    await enviarSMN(
+
+`🎨 ${nome} equipou ${tema}`
+
+    );
+
+}
+
+/* ==========================
+GLOBAL
+========================== */
+
+window.loja =
+loja;
+
+window.comprarItem =
+comprarItem;
+
+window.inventario =
+inventario;
+
+window.equiparTema =
+equiparTema;
+</script>
