@@ -63,11 +63,11 @@ input,select{background:#0f172a;border:1px solid #334155;color:#fff;padding:12px
 </div>
 
 <script>
-const NEXUS_URL = DB + "/nexus/eventos.json";
-const SISTEMA = "ste";
 const DB = "https://nova-nexus-smn-default-rtdb.firebaseio.com";
 const STE_URL = DB + "/ste.json";
 const SMN_MSGS = DB + "/smn/canais/sistema/msgs.json";
+const NEXUS_URL = DB + "/nexus/eventos.json";
+const SISTEMA = "ste";
 
 const PATENTES = [
   [0,"Recruta"],[100,"Cadete"],[300,"Soldado"],[600,"Combatente"],
@@ -116,34 +116,6 @@ function agora() {
 function esc(s) {
   return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 }
-async function eventoNexus(
-    tipo,
-    dados = {}
-){
-
-    await fetch(
-        NEXUS_URL,
-        {
-            method:"POST",
-            headers:{
-                "Content-Type":"application/json"
-            },
-            body:JSON.stringify({
-
-                tipo,
-
-                origem:SISTEMA,
-
-                timestamp:Date.now(),
-
-                dados
-
-            })
-
-        }
-    );
-
-}
 
 function patente(xp) {
   let atual = "Recruta";
@@ -177,6 +149,23 @@ function novoMembro(nome, idade, saude) {
   };
 }
 
+async function eventoNexus(tipo, dados = {}) {
+  try {
+    await fetch(NEXUS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        tipo,
+        origem: SISTEMA,
+        timestamp: Date.now(),
+        dados
+      })
+    });
+  } catch (err) {
+    console.error("eventoNexus:", err);
+  }
+}
+
 async function enviarSMN(texto) {
   try {
     await fetch(SMN_MSGS, {
@@ -196,38 +185,6 @@ async function enviarSMN(texto) {
   }
 }
 
-onValue(
-
-    ref(
-        db,
-        "nexus/eventos"
-    ),
-
-    (snap)=>{
-
-        const eventos =
-        snap.val() || {};
-
-        Object.values(
-            eventos
-        ).forEach(ev=>{
-
-            if(
-                ev.tipo ===
-                "avaliacao"
-            ){
-
-                console.log(
-                    ev
-                );
-
-            }
-
-        });
-
-    }
-
-);
 async function salvar() {
   banco = normalizar(banco);
   try {
@@ -268,17 +225,17 @@ async function carregar() {
 
 function dashboard() {
   banco = normalizar(banco);
-  const membros = Object.values(banco.membros);
-  const xp = membros.reduce((a, m) => a + (m.xp || 0), 0);
-  const treinos = membros.reduce((a, m) => a + (m.treinos || 0), 0);
-  const coins = membros.reduce((a, m) => a + (m.coins || 0), 0);
-  const evol = membros.reduce((a, m) => a + (m.evolucao || 0), 0);
+  const membrosArr = Object.values(banco.membros);
+  const xp = membrosArr.reduce((a, m) => a + (m.xp || 0), 0);
+  const treinos = membrosArr.reduce((a, m) => a + (m.treinos || 0), 0);
+  const coins = membrosArr.reduce((a, m) => a + (m.coins || 0), 0);
+  const evol = membrosArr.reduce((a, m) => a + (m.evolucao || 0), 0);
 
   document.getElementById("conteudo").innerHTML = `
     <div class="titulo">STE PRO MAX</div>
     <div class="subtitulo">${banco.temporada} • Centro de Treinamento Nova Nexus</div>
     <div class="cards">
-      <div class="card"><h3>👤 MEMBROS</h3><div class="valor">${membros.length}</div></div>
+      <div class="card"><h3>👤 MEMBROS</h3><div class="valor">${membrosArr.length}</div></div>
       <div class="card"><h3>⭐ XP GLOBAL</h3><div class="valor">${xp}</div></div>
       <div class="card"><h3>💪 TREINOS</h3><div class="valor">${treinos}</div></div>
       <div class="card"><h3>⚔ ARENAS</h3><div class="valor">${Object.keys(banco.arenas).length}</div></div>
@@ -326,7 +283,8 @@ async function cadastrarMembro() {
 
   banco.membros[nome] = { ...novoMembro(nome, idade, saude), aniversario };
   await salvar();
-  await enviarSMN(`💪 Novo membro no STE: ${nome}`);
+  await enviarSMN("💪 Novo membro no STE: " + nome);
+  await eventoNexus("membro_novo", { nome });
   membros();
 }
 
@@ -421,15 +379,19 @@ async function concluirTreino() {
   let evoluiu = false;
   if (membro.dias_treino % 20 === 0) evoluiu = evoluir(membro);
 
-  // recorde de treinos
   const rec = banco.recordes.treinos || { nome: "", valor: 0 };
   if (membro.treinos > (rec.valor || 0)) {
     banco.recordes.treinos = { nome, valor: membro.treinos };
   }
 
   await salvar();
-  if (evoluiu) await enviarSMN(`🧬 ${nome} evoluiu para ${membro.peso}kg × ${membro.repeticoes}`);
-  if (patenteAntes !== membro.classe) await enviarSMN(`👑 ${nome} alcançou ${membro.classe}`);
+  if (evoluiu) {
+    await enviarSMN("🧬 " + nome + " evoluiu para " + membro.peso + "kg × " + membro.repeticoes);
+  }
+  if (patenteAntes !== membro.classe) {
+    await enviarSMN("👑 " + nome + " alcançou " + membro.classe);
+  }
+  await eventoNexus("treino", { nome, xp: membro.xp, classe: membro.classe });
 
   document.getElementById("treinoArea").innerHTML = `
     <div class="card">
@@ -505,7 +467,7 @@ async function concluirMissao() {
 
   await salvar();
   if (membro.missoes_feitas % 10 === 0) {
-    await enviarSMN(`🎯 ${nome} concluiu ${membro.missoes_feitas} missões no STE`);
+    await enviarSMN("🎯 " + nome + " concluiu " + membro.missoes_feitas + " missões no STE");
   }
 
   document.getElementById("missaoArea").innerHTML = `
@@ -559,7 +521,7 @@ async function criarArena() {
     vencedor: null
   };
   await salvar();
-  await enviarSMN(`⚔ Nova arena: ${nome}`);
+  await enviarSMN("⚔ Nova arena: " + nome);
   verArenas();
 }
 
@@ -609,7 +571,7 @@ async function finalizarArena(nome) {
     membro.classe = patente(membro.xp);
   }
   await salvar();
-  await enviarSMN(`🏆 Arena ${arena.nome} finalizada. Vencedor: ${vencedor}`);
+  await enviarSMN("🏆 Arena " + arena.nome + " finalizada. Vencedor: " + vencedor);
   verArenas();
 }
 
@@ -671,7 +633,7 @@ async function comprarItem(item) {
 
   await salvar();
   msg(nome + " comprou " + item);
-  await enviarSMN(`🛒 ${nome} comprou ${item} no STE`);
+  await enviarSMN("🛒 " + nome + " comprou " + item + " no STE");
 }
 
 function inventario(nome) {
@@ -696,7 +658,7 @@ async function equiparTema(nome, tema) {
   membro.tema = tema;
   aplicarTema(tema);
   await salvar();
-  await enviarSMN(`🎨 ${nome} equipou ${tema}`);
+  await enviarSMN("🎨 " + nome + " equipou " + tema);
   msg(nome + " equipou " + tema);
 }
 
@@ -719,7 +681,7 @@ function recordes() {
     </div>`;
 }
 
-async function temporada() {
+function temporada() {
   document.getElementById("conteudo").innerHTML = `
     <div class="titulo">Temporada</div>
     <div class="subtitulo">Gestão da temporada atual</div>
@@ -741,7 +703,7 @@ async function renomearTemporada() {
   if (!nome) return alert("Digite o nome.");
   banco.temporada = nome;
   await salvar();
-  await enviarSMN(`🔄 Temporada renomeada: ${nome}`);
+  await enviarSMN("🔄 Temporada renomeada: " + nome);
   temporada();
 }
 
@@ -793,7 +755,6 @@ window.resetarTemporada = resetarTemporada;
   await carregar();
   dashboard();
 })();
-
 </script>
 </body>
 </html>
