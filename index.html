@@ -63,6 +63,8 @@ input,select{background:#0f172a;border:1px solid #334155;color:#fff;padding:12px
 </div>
 
 <script>
+const NEXUS_URL = DB + "/nexus/eventos.json";
+const SISTEMA = "ste";
 const DB = "https://nova-nexus-smn-default-rtdb.firebaseio.com";
 const STE_URL = DB + "/ste.json";
 const SMN_MSGS = DB + "/smn/canais/sistema/msgs.json";
@@ -113,6 +115,34 @@ function agora() {
 
 function esc(s) {
   return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+async function eventoNexus(
+    tipo,
+    dados = {}
+){
+
+    await fetch(
+        NEXUS_URL,
+        {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+
+                tipo,
+
+                origem:SISTEMA,
+
+                timestamp:Date.now(),
+
+                dados
+
+            })
+
+        }
+    );
+
 }
 
 function patente(xp) {
@@ -166,6 +196,38 @@ async function enviarSMN(texto) {
   }
 }
 
+onValue(
+
+    ref(
+        db,
+        "nexus/eventos"
+    ),
+
+    (snap)=>{
+
+        const eventos =
+        snap.val() || {};
+
+        Object.values(
+            eventos
+        ).forEach(ev=>{
+
+            if(
+                ev.tipo ===
+                "avaliacao"
+            ){
+
+                console.log(
+                    ev
+                );
+
+            }
+
+        });
+
+    }
+
+);
 async function salvar() {
   banco = normalizar(banco);
   try {
@@ -731,6 +793,7 @@ window.resetarTemporada = resetarTemporada;
   await carregar();
   dashboard();
 })();
+
 </script>
 </body>
 </html>
