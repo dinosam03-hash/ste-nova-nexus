@@ -53,7 +53,8 @@ input,select{background:#0f172a;border:1px solid #334155;color:#fff;padding:12px
       <button onclick="ranking()">🏆 Ranking</button>
       <button onclick="loja()">🛒 Loja</button>
       <button onclick="recordes()">📊 Recordes</button>
-      <button onclick="temporada()">🔄 Temporada</button>
+      <button onclick="temporada()">🔄 Temporada</button>      
+      <button onclick="focosSAA()">🎯 Focos SAA</button>
     </div>
   </aside>
   <main class="main">
@@ -68,6 +69,8 @@ const STE_URL = DB + "/ste.json";
 const SMN_MSGS = DB + "/smn/canais/sistema/msgs.json";
 const NEXUS_URL = DB + "/nexus/eventos.json";
 const SISTEMA = "ste";
+const FOCOS_URL = DB + "/nexus/integracoes/saa_ste/focos.json";
+
 
 const PATENTES = [
   [0,"Recruta"],[100,"Cadete"],[300,"Soldado"],[600,"Combatente"],
@@ -165,6 +168,30 @@ async function eventoNexus(tipo, dados = {}) {
     console.error("eventoNexus:", err);
   }
 }
+async function carregarFocosSAA() {
+  try {
+    const r = await fetch(FOCOS_URL + "?t=" + Date.now());
+    if (!r.ok) return {};
+    const dados = await r.json();
+    return dados && typeof dados === "object" ? dados : {};
+  } catch (e) {
+    console.error(e);
+    return {};
+  }
+}
+
+function nomeAtributo(a) {
+  const map = {
+    forca: "Força",
+    velocidade: "Velocidade",
+    inteligencia: "Inteligência",
+    habilidade: "Habilidade",
+    agilidade: "Agilidade",
+    memoria: "Memória"
+  };
+  return map[a] || a;
+}
+
 
 async function enviarSMN(texto) {
   try {
@@ -242,6 +269,39 @@ function dashboard() {
       <div class="card"><h3>💎 COINS</h3><div class="valor">${coins}</div></div>
       <div class="card"><h3>🧬 EVOLUÇÃO</h3><div class="valor">${evol}</div></div>
     </div>`;
+    
+}
+async function focosSAA() {
+  const focos = await carregarFocosSAA();
+  const nomes = Object.keys(focos);
+
+  let html = "";
+  if (!nomes.length) {
+    html = '<div class="item">Nenhum foco vindo do SAA ainda.</div>';
+  } else {
+    nomes.forEach(function (nome) {
+      const f = focos[nome];
+      const lista = (f.fracos || []).map(function (x) {
+        return nomeAtributo(x.atributo) + " (" + x.nota + ")";
+      }).join(", ") || "Nenhum atributo crítico";
+
+      html +=
+        '<div class="item">' +
+          '<b>👤 ' + nome + '</b><br>' +
+          'Nota geral SAA: ' + (f.notaGeral ?? "—") + ' — ' + (f.classificacao || "") + '<br>' +
+          '🎯 Focar em: <b>' + lista + '</b><br>' +
+          '<small>Atualizado: ' + (f.atualizado ? new Date(f.atualizado).toLocaleString("pt-BR") : "—") + '</small><br><br>' +
+          '<button class="botao" onclick="criarTreinoFocado(\'' +
+            String(nome).replace(/\\/g, "\\\\").replace(/'/g, "\\'") +
+          '\')">Criar treino focado</button>' +
+        '</div>';
+    });
+  }
+
+  document.getElementById("conteudo").innerHTML =
+    '<div class="titulo">Focos do SAA</div>' +
+    '<div class="subtitulo">Quem foi mal na avaliação → prioridade de treino</div>' +
+    '<div class="lista">' + html + '</div>';
 }
 
 function membros() {
@@ -662,6 +722,45 @@ async function equiparTema(nome, tema) {
   msg(nome + " equipou " + tema);
 }
 
+async function criarTreinoFocado(nome) {
+  const focos = await carregarFocosSAA();
+  const f = focos[nome];
+  if (!f) return alert("Foco não encontrado.");
+
+  const attrs = (f.fracos || []).map(function (x) {
+    return nomeAtributo(x.atributo);
+  });
+
+  // se já tiver tela de criar treino, só pré-preenche
+  // senão grava treino direto:
+  if (!banco.treinos) banco.treinos = {};
+
+  const id = "treino_" + Date.now();
+  banco.treinos[id] = {
+    id: id,
+    aluno: nome,
+    titulo: "Treino focado SAA — " + attrs.join(", "),
+    foco: attrs,
+    origem: "saa",
+    status: "pendente",
+    criado: new Date().toLocaleString("pt-BR"),
+    observacao: "Gerado automaticamente com base na avaliação anual."
+  };
+
+  // usa teu salvar() do STE
+  await salvar();
+
+  if (typeof eventoNexus === "function") {
+    await eventoNexus("treino_focado", {
+      aluno: nome,
+      foco: attrs
+    });
+  }
+
+  alert("Treino focado criado para " + nome + ":\n" + attrs.join(", "));
+  focosSAA();
+}
+
 function recordes() {
   banco = normalizar(banco);
   const lista = Object.values(banco.membros);
@@ -750,6 +849,8 @@ window.recordes = recordes;
 window.temporada = temporada;
 window.renomearTemporada = renomearTemporada;
 window.resetarTemporada = resetarTemporada;
+window.focosSAA = focosSAA;
+window.criarTreinoFocado = criarTreinoFocado;
 
 (async () => {
   await carregar();
